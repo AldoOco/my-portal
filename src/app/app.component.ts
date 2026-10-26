@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { HeaderComponent, DockSection } from './componentes/header/header.component';
 import { FooterComponent } from './componentes/footer/footer.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +14,8 @@ import { filter } from 'rxjs';
   styleUrl: './app.component.css'
 })
 
-export class AppComponent {
+export class AppComponent implements OnDestroy {
+  private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
 
   private readonly validSections: DockSection[] = [
@@ -55,4 +57,12 @@ export class AppComponent {
     this.router.navigateByUrl(section === 'inicio' ? '/' : `/${section}`);
   }
 
+  setDarkMode(value: boolean): void {
+    this.darkMode = value;
+    this.document.body.classList.toggle('page-dark', value);
+  }
+
+  ngOnDestroy(): void {
+    this.document.body.classList.remove('page-dark');
+  }
 }

@@ -1,1 +1,375 @@
-<p>connect works!</p>
+<section class="connect">
+  @if (!compact) {
+    <div class="book-stage" [style.width.px]="stageW" [style.height.px]="stageH">
+      <div class="book-scaler" [style.transform]="scaleTransform">
+        <div class="wrapper">
+          <div class="cover cover-left"></div>
+          <div
+            class="cover cover-right"
+            [class.turn]="coverTurned"
+            [style.z-index]="coverZ"
+          ></div>
+
+          <div class="book">
+            <div class="book-page page-left profile-page">
+              <ng-container [ngTemplateOutlet]="tProfile"></ng-container>
+            </div>
+
+            <!-- Hoja 1 -->
+            <div class="book-page page-right" [class.turn]="turned[0]" [style.z-index]="z[0]">
+              <div class="page-front">
+                <ng-container [ngTemplateOutlet]="tExp"></ng-container>
+                <span class="number-page">1</span>
+                <button type="button" class="nextprev-btn" aria-label="Página siguiente" (click)="flip(0)">
+                  <i class="bx bx-chevron-right"></i>
+                </button>
+              </div>
+              <div class="page-back">
+                <ng-container [ngTemplateOutlet]="tEdu"></ng-container>
+                <span class="number-page">2</span>
+                <button type="button" class="nextprev-btn back" aria-label="Página anterior" (click)="flip(0)">
+                  <i class="bx bx-chevron-left"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hoja 2 -->
+            <div class="book-page page-right" [class.turn]="turned[1]" [style.z-index]="z[1]">
+              <div class="page-front">
+                <ng-container [ngTemplateOutlet]="tServ"></ng-container>
+                <span class="number-page">3</span>
+                <button type="button" class="nextprev-btn" aria-label="Página siguiente" (click)="flip(1)">
+                  <i class="bx bx-chevron-right"></i>
+                </button>
+              </div>
+              <div class="page-back">
+                <ng-container [ngTemplateOutlet]="tSkillsA"></ng-container>
+                <span class="number-page">4</span>
+                <button type="button" class="nextprev-btn back" aria-label="Página anterior" (click)="flip(1)">
+                  <i class="bx bx-chevron-left"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hoja 3 -->
+            <div class="book-page page-right" [class.turn]="turned[2]" [style.z-index]="z[2]">
+              <div class="page-front">
+                <ng-container [ngTemplateOutlet]="tSkillsB"></ng-container>
+                <span class="number-page">5</span>
+                <button type="button" class="nextprev-btn" aria-label="Página siguiente" (click)="flip(2)">
+                  <i class="bx bx-chevron-right"></i>
+                </button>
+              </div>
+              <div class="page-back">
+                <ng-container [ngTemplateOutlet]="tProject"></ng-container>
+                <span class="number-page">6</span>
+                <button type="button" class="nextprev-btn back" aria-label="Página anterior" (click)="flip(2)">
+                  <i class="bx bx-chevron-left"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hoja 4 -->
+            <div class="book-page page-right" [class.turn]="turned[3]" [style.z-index]="z[3]">
+              <div class="page-front">
+                <ng-container [ngTemplateOutlet]="tCerts"></ng-container>
+                <span class="number-page">7</span>
+                <button type="button" class="nextprev-btn" aria-label="Página siguiente" (click)="flip(3)">
+                  <i class="bx bx-chevron-right"></i>
+                </button>
+              </div>
+              <div class="page-back">
+                <ng-container [ngTemplateOutlet]="tContact"></ng-container>
+                <span class="number-page">8</span>
+                <button type="button" class="nextprev-btn back" aria-label="Página anterior" (click)="flip(3)">
+                  <i class="bx bx-chevron-left"></i>
+                </button>
+                <button type="button" class="back-profile" aria-label="Volver al perfil" (click)="backToProfile()">
+                  <i class="bx bx-arrow-back"></i>
+                  <p>Perfil</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="single">
+      <div class="single-page">
+        @switch (current) {
+          @case (0) { <ng-container [ngTemplateOutlet]="tProfile"></ng-container> }
+          @case (1) { <ng-container [ngTemplateOutlet]="tExp"></ng-container> }
+          @case (2) { <ng-container [ngTemplateOutlet]="tEdu"></ng-container> }
+          @case (3) { <ng-container [ngTemplateOutlet]="tServ"></ng-container> }
+          @case (4) { <ng-container [ngTemplateOutlet]="tSkillsA"></ng-container> }
+          @case (5) { <ng-container [ngTemplateOutlet]="tSkillsB"></ng-container> }
+          @case (6) { <ng-container [ngTemplateOutlet]="tProject"></ng-container> }
+          @case (7) { <ng-container [ngTemplateOutlet]="tCerts"></ng-container> }
+          @case (8) { <ng-container [ngTemplateOutlet]="tContact"></ng-container> }
+        }
+      </div>
+
+      <div class="single-nav">
+        <button type="button" aria-label="Página anterior" [disabled]="current === 0" (click)="prev()">
+          <i class="bx bx-chevron-left"></i>
+        </button>
+        <span>{{ current + 1 }} / {{ totalPages }}</span>
+        <button type="button" aria-label="Página siguiente" [disabled]="current === totalPages - 1" (click)="next()">
+          <i class="bx bx-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  }
+</section>
+
+<!-- ===== Contenido de cada página ===== -->
+
+<ng-template #tProfile>
+  <div class="profile-body">
+    <img src="assets/images/logo.png" alt="Logo de Aldo Ocotoxtle Coyotl" width="180" height="180" />
+    <h1>Aldo Ocotoxtle Coyotl</h1>
+    <h3>Desarrollador Full Stack &amp; Backend</h3>
+
+    <div class="social-media">
+      <a href="https://www.linkedin.com/in/aldo-ocotoxtle-coyotl-078b04244" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <i class="bx bxl-linkedin"></i>
+      </a>
+      <a href="https://github.com/AldoOco" target="_blank" rel="noopener" aria-label="GitHub">
+        <i class="bx bxl-github"></i>
+      </a>
+      <a href="mailto:aldo.ocotoxtle@gmail.com" aria-label="Correo">
+        <i class="bx bx-envelope"></i>
+      </a>
+    </div>
+
+    <p>
+      Licenciado en Ciencias de la Computación con experiencia en desarrollo
+      Full Stack y Backend, integración de APIs para sistemas ERP y GRP e
+      implementación de soluciones bajo estándares de la Industria 4.0.
+    </p>
+
+    <div class="btn-box">
+      <a class="btn" href="assets/docs/CV-Aldo-Ocotoxtle-Coyotl.pdf" download>Descargar CV</a>
+      <button type="button" class="btn contact-me" (click)="contactMe()">Contáctame</button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #tExp>
+  <h1 class="title">Experiencia laboral</h1>
+  <div class="workeduc-box">
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Feb 2026 – Abr 2026 · PREGAT</span>
+      <h3>Implementador de Software y Móviles</h3>
+      <p>Automaticé la configuración masiva de dispositivos móviles con scripts de Python y ejecuté planes de prueba.</p>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Oct 2024 – Jul 2025 · Managrx</span>
+      <h3>Programador Full Stack</h3>
+      <p>Desarrollé y mantuve una plataforma de gestión industrial (Industria 4.0) con Vue.js, TypeScript, PHP, C# y Python.</p>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Abr 2024 – Ago 2024 · Global Services Providers</span>
+      <h3>Capturista / Analista de Planos Geográficos</h3>
+      <p>Capturé y validé estructuras de redes telefónicas para proyectos de cartografía e infraestructura.</p>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>May 2023 – Dic 2023 · BTOB Consultores</span>
+      <h3>Desarrollador Backend (Prácticas)</h3>
+      <p>Desarrollé y mantuve servicios backend y herramientas de portales web para sistemas ERP y GRP.</p>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #tEdu>
+  <h1 class="title">Formación</h1>
+  <div class="workeduc-box">
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Ago 2017 – Dic 2023</span>
+      <h3>BUAP</h3>
+      <p>Licenciatura en Ciencias de la Computación, con el 100 % de los créditos completados.</p>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Ago 2013 – Jun 2016</span>
+      <h3>UPAEP</h3>
+      <p>Bachillerato General.</p>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bx-world"></i>Idiomas</span>
+      <h3>Español e inglés</h3>
+      <p>Español: nativo. Inglés: intermedio (nivel B2).</p>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #tServ>
+  <h1 class="title">Mis servicios</h1>
+  <div class="services-box">
+    <div class="services-content">
+      <i class="bx bx-code-alt"></i>
+      <h3>Desarrollo Full Stack</h3>
+      <p>Aplicaciones web con Vue.js, React, Angular, TypeScript y PHP.</p>
+    </div>
+    <div class="services-content">
+      <i class="bx bx-server"></i>
+      <h3>Backend y APIs</h3>
+      <p>Servicios backend e integración de APIs para sistemas ERP y GRP.</p>
+    </div>
+    <div class="services-content">
+      <i class="bx bx-terminal"></i>
+      <h3>Automatización</h3>
+      <p>Scripts en Python para despliegue y configuración masiva.</p>
+    </div>
+    <div class="services-content">
+      <i class="bx bx-network-chart"></i>
+      <h3>Infraestructura y redes</h3>
+      <p>Cableado estructurado, redes inalámbricas y mantenimiento de servidores.</p>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #tSkillsA>
+  <h1 class="title">Habilidades</h1>
+  <div class="skills-box">
+    <div class="skills-content">
+      <h3>Lenguajes</h3>
+      <div class="chips">
+        <span>Python</span><span>C#</span><span>JavaScript</span><span>TypeScript</span>
+        <span>PHP</span><span>Java</span><span>C++</span>
+      </div>
+    </div>
+    <div class="skills-content">
+      <h3>Frameworks y entornos</h3>
+      <div class="chips">
+        <span>Vue.js</span><span>React</span><span>Angular</span><span>Node.js</span>
+        <span>.NET Core</span>
+      </div>
+    </div>
+    <div class="skills-content">
+      <h3>Bases de datos</h3>
+      <div class="chips">
+        <span>SQL</span><span>MySQL</span><span>PostgreSQL</span><span>SQLite</span>
+        <span>MongoDB</span><span>Redis</span><span>HeidiSQL</span>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #tSkillsB>
+  <h1 class="title">Infraestructura y herramientas</h1>
+  <div class="skills-box">
+    <div class="skills-content">
+      <h3>Infraestructura y hardware</h3>
+      <div class="chips">
+        <span>Linux</span><span>Nginx</span><span>Docker <small>teórico</small></span>
+        <span>Redes</span><span>Servidores</span><span>Cableado</span>
+        <span>ESP32</span><span>Raspberry Pi</span>
+      </div>
+    </div>
+    <div class="skills-content">
+      <h3>Herramientas</h3>
+      <div class="chips">
+        <span>Visual Studio Code</span><span>Visual Studio Community</span>
+        <span>Postman</span><span>Android Studio</span>
+        <span>Power BI <small>teórico</small></span><span>Microsoft Office</span>
+        <span>Asistentes de IA conversacional</span>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #tProject>
+  <h1 class="title">Proyecto</h1>
+  <div class="project-box">
+    <div class="project-head">
+      <h3>Enlazador_ADB</h3>
+      <span class="year"><i class="bx bxs-calendar"></i>Mayo 2026</span>
+    </div>
+    <p class="project-meta">
+      <strong>Rol:</strong> Desarrollador
+      <strong>Tareas:</strong> desarrollo de producto y pruebas·
+      <strong>Colaboradores:</strong> ninguno
+    </p>
+    <p>
+      Herramienta de escritorio para gestionar la depuración inalámbrica por
+      ADB en dispositivos Android 11 o superior. Permite:
+    </p>
+    <ul class="project-list">
+      <li>Vincular dispositivos escaneando un código QR generado por el script.</li>
+      <li>Activar la depuración inalámbrica en dispositivos conectados por USB.</li>
+      <li>Ver y administrar todos los dispositivos ADB conectados.</li>
+      <li>Duplicar la pantalla de uno o varios dispositivos con scrcpy.</li>
+      <li>Desconectar dispositivos de forma individual o por lotes.</li>
+    </ul>
+    <p class="project-result">
+      <strong>Resultado:</strong> la configuración de dispositivos móviles se
+      automatizó por lotes.
+    </p>
+    <div class="chips">
+      <span>Python</span><span>qrcode</span><span>zeroconf</span><span>Pillow</span><span>scrcpy</span>
+    </div>
+    <div class="page-actions">
+      <a class="btn" href="https://github.com/AldoOco/Enlazador_ADB" target="_blank" rel="noopener">Ver código</a>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #tCerts>
+  <h1 class="title">Certificaciones</h1>
+  <div class="workeduc-box">
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Agosto 2026</span>
+      <h3>Claude Code Course · Anthropic</h3>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Septiembre 2025</span>
+      <h3>Airtable · Udemy</h3>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Octubre 2024</span>
+      <h3>Curso de base de datos SQLite · Udemy</h3>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Septiembre 2024</span>
+      <h3>Python · Udemy</h3>
+    </div>
+    <div class="workeduc-content">
+      <span class="year"><i class="bx bxs-calendar"></i>Septiembre 2024</span>
+      <h3>Curso de Java, nivel básico · Udemy</h3>
+    </div>    
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="https://drive.google.com/drive/folders/1qxOGj0YejJewcg7uLPzT5ux-fu15R2au?usp=sharing" target="_blank" rel="noopener">Ver certificados</a>
+    <a class="btn" href="https://github.com/AldoOco" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</ng-template>
+
+<ng-template #tContact>
+  <h1 class="title">Contáctame</h1>
+  <div class="contact-box">
+    <ul class="contact-list">
+      <li>
+        <i class="bx bx-envelope"></i>
+        <a href="mailto:aldo.ocotoxtle@gmail.com">aldo.ocotoxtle&#64;gmail.com</a>
+      </li>
+      <li>
+        <i class="bx bx-phone"></i>
+        <a href="tel:+522223018219">222 301 8219</a>
+      </li>
+      <li>
+        <i class="bx bx-map"></i>
+        <span>San Andrés Cholula, Puebla</span>
+      </li>
+      <li>
+        <i class="bx bxl-linkedin"></i>
+        <a href="https://www.linkedin.com/in/aldo-ocotoxtle-coyotl-078b04244" target="_blank" rel="noopener">LinkedIn</a>
+      </li>
+      <li>
+        <i class="bx bxl-github"></i>
+        <a href="https://github.com/AldoOco" target="_blank" rel="noopener">GitHub</a>
+      </li>
+    </ul>
+    <a class="btn" href="mailto:aldo.ocotoxtle@gmail.com">Enviar correo</a>
+  </div>
+</ng-template>

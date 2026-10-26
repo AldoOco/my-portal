@@ -1,4 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
+/* body {
+  margin: 0;
+} */
+
+html,
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  background: #eef2f8;
+  transition: background-color 0.4s ease;
+}
+
+body.page-dark {
+  background: #090d12;
 }

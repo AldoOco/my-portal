@@ -1,33 +1,20 @@
 <div class="app-shell" [class.page-dark]="darkMode">
-  <!-- <app-header
-    [activeSection]="currentSection"
-    (sectionChange)="onSectionChange($event)"
-    [(darkMode)]="darkMode"
-    
-  ></app-header>
-
-  <main class="content">
-    <p class="selection">
-      Sección seleccionada: {{ currentSection }}
-    </p>
-    <router-outlet></router-outlet>
-  </main>
-
-  <app-footer></app-footer> -->
+ 
    @if (!isLoginPage) {
     <app-header
       [activeSection]="currentSection"
       (sectionChange)="onSectionChange($event)"
       [(darkMode)]="darkMode"
+      (darkModeChange)="setDarkMode($event)"
     ></app-header>
   }
 
   <main class="content" [class.content--full]="isLoginPage">
-    @if (!isLoginPage) {
+    <!-- @if (!isLoginPage) {
       <p class="selection">
         Sección seleccionada: {{ currentSection }}
       </p>
-    }
+    } -->
     <router-outlet></router-outlet>
   </main>
 
