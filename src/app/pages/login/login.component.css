@@ -680,6 +680,11 @@
   animation: bolt-jitter 0.4s ease-in-out infinite;
 }
 
+.btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
 @keyframes bolt-jitter {
   0%,
   100% {

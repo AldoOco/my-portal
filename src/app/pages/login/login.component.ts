@@ -1,6 +1,9 @@
 import {  Component,  ElementRef,  HostListener,  OnDestroy,  OnInit,  Renderer2,  ViewChild,  inject} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 type Mood =
   | 'idle'
@@ -29,7 +32,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   @ViewChild('robot', { static: true }) robotRef!: ElementRef<HTMLElement>;
   @ViewChild('bubble', { static: true }) bubbleRef!: ElementRef<HTMLElement>;
   @ViewChild('card', { static: true }) cardRef!: ElementRef<HTMLElement>;
-  @ViewChild('nameInput', { static: true }) nameRef!: ElementRef<HTMLInputElement>;
+  @ViewChild('nameInput', { static: true }) nameRef?: ElementRef<HTMLInputElement>;
   @ViewChild('emailInput', { static: true }) emailRef!: ElementRef<HTMLInputElement>;
   @ViewChild('passInput', { static: true }) passRef!: ElementRef<HTMLInputElement>;
   @ViewChild('peekBtn', { static: true }) peekRef!: ElementRef<HTMLButtonElement>;
@@ -37,6 +40,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   private readonly renderer = inject(Renderer2);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  loading = false;
 
   mood: Mood = 'idle';
   turned = false;
@@ -153,6 +160,10 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   onNameFocus(): void {
+    if (!this.nameRef) {
+      return;
+    }
+
     this.turned = false;
     this.setMood('watching');
     this.say(
@@ -165,6 +176,9 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   onNameInput(): void {
+    if (!this.nameRef) {
+      return;
+    }
     const input = this.nameRef.nativeElement;
     const value = input.value.trim();
 
@@ -193,8 +207,8 @@ export class LoginComponent implements OnInit, OnDestroy {
       this.setMood('happy');
       this.say(
         pick([
-          'Now that is a proper email. Respect.',
-          'Valid address detected. Quietly delighted.'
+          'Eso sí que es un correo electrónico como debe ser. Mis respetos.',//Now that is a proper email. Respect.
+          'Dirección válida detectada. Siento una discreta alegría.'//Valid address detected. Quietly delighted.
         ])
       );
     } else {
@@ -293,67 +307,109 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
   }
 
+  // onSubmit(event: Event): void {
+  //   event.preventDefault();
+
+  //   if (this.done) {
+  //     return;
+  //   }
+
+  //   const name = this.nameRef.nativeElement.value.trim();
+  //   const email = this.emailRef.nativeElement.value.trim();
+  //   const password = this.passRef.nativeElement.value;
+
+  //   let complaint: [string, HTMLInputElement] | null = null;
+
+  //   if (!name) {
+  //     complaint = ["Sigo sin saber tu nombre.", this.nameRef.nativeElement];
+  //   } else if (!EMAIL_RE.test(email)) {
+  //     complaint = ["Ese correo electrónico no es auténtico.", this.emailRef.nativeElement];
+  //   } else if (!password) {
+  //     complaint = ['Una contraseña ayudaría.', this.passRef.nativeElement];
+  //   }
+
+  //   if (complaint) {
+  //     const [message, field] = complaint;
+
+  //     this.later(() => {
+  //       this.say(message);
+  //       this.setMood('watching');
+  //     }, 380);
+
+  //     const card = this.cardRef.nativeElement;
+  //     card.classList.remove('shake');
+  //     void card.offsetWidth;
+  //     card.classList.add('shake');
+
+  //     field.focus();
+  //     return;
+  //   }
+
+  //   this.done = true;
+  //   this.turned = false;
+  //   this.hyped = false;
+
+  //   this.later(() => {
+  //     this.mood = 'success';
+  //     this.say(`Acceso concedido. Bienvenido, ${name}.`);
+  //     this.success = true;
+  //     this.btnLabel = 'ACCESO CONCEDIDO ✓';
+  //     this.look(0, 0);
+  //     this.tilt(0, 0);
+
+  //     if (!this.reduceMotion) {
+  //       this.spinning = true;
+  //       this.later(() => (this.spinning = false), 950);
+  //       this.confetti();
+  //     }
+  //   }, 420);
+
+  //   this.later(() => this.reset(), 5600);
+  // }
+
   onSubmit(event: Event): void {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (this.done) {
-      return;
-    }
-
-    const name = this.nameRef.nativeElement.value.trim();
-    const email = this.emailRef.nativeElement.value.trim();
-    const password = this.passRef.nativeElement.value;
-
-    let complaint: [string, HTMLInputElement] | null = null;
-
-    if (!name) {
-      complaint = ["Sigo sin saber tu nombre.", this.nameRef.nativeElement];
-    } else if (!EMAIL_RE.test(email)) {
-      complaint = ["Ese correo electrónico no es auténtico.", this.emailRef.nativeElement];
-    } else if (!password) {
-      complaint = ['Una contraseña ayudaría.', this.passRef.nativeElement];
-    }
-
-    if (complaint) {
-      const [message, field] = complaint;
-
-      this.later(() => {
-        this.say(message);
-        this.setMood('watching');
-      }, 380);
-
-      const card = this.cardRef.nativeElement;
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
-
-      field.focus();
-      return;
-    }
-
-    this.done = true;
-    this.turned = false;
-    this.hyped = false;
-
-    this.later(() => {
-      this.mood = 'success';
-      this.say(`Acceso concedido. Bienvenido, ${name}.`);
-      this.success = true;
-      this.btnLabel = 'ACCESO CONCEDIDO ✓';
-      this.look(0, 0);
-      this.tilt(0, 0);
-
-      if (!this.reduceMotion) {
-        this.spinning = true;
-        this.later(() => (this.spinning = false), 950);
-        this.confetti();
-      }
-    }, 420);
-
-    this.later(() => this.reset(), 5600);
+  if (this.done || this.loading) {
+    return;
   }
 
-  private reset(): void {
+  const name = this.nameRef?.nativeElement.value.trim() ?? '';//this.nameRef.nativeElement.value.trim();
+  const email = this.emailRef.nativeElement.value.trim();
+  const password = this.passRef.nativeElement.value;
+
+  let complaint: [string, HTMLInputElement] | null = null;
+
+  if (!EMAIL_RE.test(email)) {
+    complaint = ["Ese correo electrónico no es auténtico.", this.emailRef.nativeElement];
+  } else if (!password) {
+    complaint = ['Una contraseña ayudaría.', this.passRef.nativeElement];
+  }
+
+  if (complaint) {
+    const [message, field] = complaint;
+
+    this.later(() => {
+      this.say(message);
+      this.setMood('watching');
+    }, 380);
+
+    this.shake();
+    field.focus();
+    return;
+  }
+
+  this.loading = true;
+  this.btnLabel = 'CHECKING...';
+  this.say('Checking the guest list...');
+
+  this.auth.login({ email, password }).subscribe({
+    next: () => this.onLoginSuccess(name || email.split('@')[0]), //name || email
+    error: (err: HttpErrorResponse) => this.onLoginError(err)
+  });
+}
+
+  private reset(): void { ///
     this.done = false;
     this.mood = 'idle';
     this.success = false;
@@ -437,4 +493,53 @@ export class LoginComponent implements OnInit, OnDestroy {
         .onfinish = () => bit.remove();
     }
   }
+
+  private onLoginSuccess(displayName: string): void {
+  this.loading = false;
+  this.done = true;
+  this.turned = false;
+  this.hyped = false;
+
+  this.later(() => {
+    this.mood = 'success';
+    this.say(`Acceso concedido. Bienvenido, ${displayName}.`);
+    this.success = true;
+    this.btnLabel = 'ACCESO CONCEDIDO ✓';
+    this.look(0, 0);
+    this.tilt(0, 0);
+
+    if (!this.reduceMotion) {
+      this.spinning = true;
+      this.later(() => (this.spinning = false), 950);
+      this.confetti();
+    }
+  }, 420);
+
+  this.later(() => this.router.navigateByUrl('/'), 2600);
+}
+
+private onLoginError(err: HttpErrorResponse): void {
+  this.loading = false;
+  this.btnLabel = 'LOG ME IN';
+
+  let message = 'Algo ha fallado por mi parte. Vuelve a intentarlo.';
+
+  if (err.status === 400 || err.status === 401) {
+    message = "Esas credenciales no me suenan.";
+  } else if (err.status === 0) {
+    message = "No puedo llegar al servidor. ¿Estará encendido?";
+  }
+
+  this.shake();
+  this.setMood('watching');
+  this.say(message);
+}
+
+private shake(): void {
+  const card = this.cardRef.nativeElement;
+
+  card.classList.remove('shake');
+  void card.offsetWidth;
+  card.classList.add('shake');
+}
 }
