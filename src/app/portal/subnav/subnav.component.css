@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.subnav {
+  height: 56px;
+  padding: 0 12px;
+  border: 1px solid var(--bar-border);
+  border-radius: 8px;
+  background: var(--bar-color);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav-links {
+  height: 100%;
+  min-width: 100%;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.subnav-links a {
+  position: relative;
+  display: block;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: var(--bar-text);
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.subnav-links a::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: var(--bar-text);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.subnav-links a:hover::before,
+.subnav-links a.active::before {
+  opacity: 1;
+}
+
+.subnav-links a.active {
+  font-weight: 600;
+}
+
+.subnav-links a:focus-visible {
+  outline: 2px solid var(--bar-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subnav,
+  .subnav-links a,
+  .subnav-links a::before {
+    transition: none;
+  }
+}

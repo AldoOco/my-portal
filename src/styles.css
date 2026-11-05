@@ -19,3 +19,11 @@ body {
 body.page-dark {
   background: #090d12;
 }
+
+body.portal-dark {
+  background: #18191a;
+}
+
+body.portal-light {
+  background: #e4e9f7;
+}

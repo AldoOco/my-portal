@@ -1,0 +1,22 @@
+<div class="portal" [class.dark]="theme.dark()">
+  <app-portal-sidebar
+    [sections]="menu"
+    [user]="user"
+    [activeSectionId]="section.id"
+    [collapsed]="collapsed"
+    (toggleCollapsed)="toggleSidebar()"
+    (expandRequested)="expandSidebar()"
+    (logout)="logout()"
+  ></app-portal-sidebar>
+
+  <main class="portal-main" [class.collapsed]="collapsed">
+    <app-portal-subnav
+      [section]="section"
+      [activeItemId]="itemId"
+    ></app-portal-subnav>
+
+    <div class="portal-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

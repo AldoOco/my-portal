@@ -1,0 +1,98 @@
+<nav
+  class="sidebar"
+  [class.close]="collapsed"
+  [class.is-dark]="theme.dark()"
+  aria-label="Menú del portal"
+>
+  <header>
+    <div class="image-text">
+      <span class="image">
+        <img
+          [src]="user.avatar"
+          [alt]="'Foto de ' + user.name"
+          width="40"
+          height="40"
+        />
+      </span>
+      <div class="text logo-text">
+        <span class="name">{{ user.name }}</span>
+        <span class="profession">{{ user.role }}</span>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="toggle"
+      [attr.aria-label]="collapsed ? 'Expandir menú' : 'Contraer menú'"
+      [attr.aria-expanded]="!collapsed"
+      (click)="toggleCollapsed.emit()"
+    >
+      <i class="bx bx-chevron-right"></i>
+    </button>
+  </header>
+
+  <div class="menu-bar">
+    <div class="menu">
+      <ul class="menu-links">
+        <li class="search-box" (click)="expandRequested.emit()">
+          <i class="bx bx-search icon"></i>
+          <input
+            type="text"
+            placeholder="Search..."
+            aria-label="Buscar en el menú"
+            [value]="query"
+            (input)="onSearch($event)"
+          />
+        </li>
+
+        @for (section of filteredSections; track section.id) {
+          <li>
+            <a
+              class="item"
+              [routerLink]="link(section)"
+              [class.active]="section.id === activeSectionId"
+              [attr.aria-current]="section.id === activeSectionId ? 'page' : null"
+              [attr.title]="collapsed ? section.label : null"
+            >
+              <i class="bx icon" [class]="section.icon"></i>
+              <span class="text">{{ section.label }}</span>
+            </a>
+          </li>
+        } @empty {
+          <li class="empty">
+            <span class="text">Sin resultados</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <ul class="bottom-content">
+      <li>
+        <button type="button" class="item" (click)="logout.emit()">
+          <i class="bx bx-log-out icon"></i>
+          <span class="text">Cerrar sesión</span>
+        </button>
+      </li>
+
+      <li class="mode">
+        <div class="sun-moon">
+          <i class="bx bx-moon icon moon"></i>
+          <i class="bx bx-sun icon sun"></i>
+        </div>
+        <span class="text mode-text">
+          {{ theme.dark() ? 'Modo claro' : 'Modo oscuro' }}
+        </span>
+        <button
+          type="button"
+          class="toggle-switch"
+          role="switch"
+          aria-label="Cambiar tema"
+          [attr.aria-checked]="theme.dark()"
+          (click)="theme.toggle()"
+        >
+          <span class="switch"></span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>

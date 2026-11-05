@@ -1,0 +1,25 @@
+:host {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+}
+
+.page-card {
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--sidebar-color);
+  color: var(--text-color);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.crumb {
+  margin-bottom: 4px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: 28px;
+  font-weight: 600;
+}

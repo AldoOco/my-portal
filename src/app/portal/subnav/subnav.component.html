@@ -1,0 +1,13 @@
+<nav class="subnav" [attr.aria-label]="'Opciones de ' + section.label">
+  <ul class="subnav-links">
+    @for (item of section.children; track item.id) {
+      <li>
+        <a
+          [routerLink]="['/portal', section.id, item.id]"
+          [class.active]="item.id === activeItemId"
+          [attr.aria-current]="item.id === activeItemId ? 'page' : null"
+        >{{ item.label }}</a>
+      </li>
+    }
+  </ul>
+</nav>

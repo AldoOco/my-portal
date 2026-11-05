@@ -515,7 +515,8 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
   }, 420);
 
-  this.later(() => this.router.navigateByUrl('/'), 2600);
+  //this.later(() => this.router.navigateByUrl('/'), 2600);
+  this.later(() => this.router.navigateByUrl('/portal'), 2600);
 }
 
 private onLoginError(err: HttpErrorResponse): void {

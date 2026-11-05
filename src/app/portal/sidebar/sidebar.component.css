@@ -1,0 +1,287 @@
+:host {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul {
+  list-style: none;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 250px;
+  padding: 10px 14px;
+  background: var(--sidebar-color);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.15);
+  transition: width 0.3s ease, background 0.3s ease;
+  z-index: 100;
+}
+
+.sidebar.close {
+  width: 88px;
+}
+
+.sidebar li {
+  position: relative;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.image,
+.icon {
+  min-width: 60px;
+  border-radius: 6px;
+}
+
+.icon {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.text,
+.icon {
+  color: var(--text-color);
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.text {
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.sidebar.close .text {
+  opacity: 0;
+}
+
+/* cabecera: logo, nombre y rol */
+header {
+  position: relative;
+}
+
+.image-text {
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.profession {
+  display: block;
+  margin-top: -2px;
+  font-size: 14px;
+}
+
+.image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: -25px;
+  transform: translateY(-50%) rotate(180deg);
+  height: 25px;
+  width: 25px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.sidebar.close .toggle {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+/* menú */
+.menu-bar {
+  height: calc(100% - 55px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.menu-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.menu {
+  margin-top: 40px;
+}
+
+li.search-box {
+  border-radius: 6px;
+  background: var(--primary-color-light);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+li.search-box input {
+  height: 100%;
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  background: var(--primary-color-light);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.item {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.item:hover,
+.item.active {
+  background: var(--primary-color);
+}
+
+.item:hover .icon,
+.item:hover .text,
+.item.active .icon,
+.item.active .text {
+  color: var(--on-primary);
+}
+
+.item:focus-visible,
+.toggle:focus-visible,
+.toggle-switch:focus-visible,
+li.search-box input:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* tema */
+.mode {
+  border-radius: 6px;
+  background: var(--primary-color-light);
+}
+
+.sun-moon {
+  position: relative;
+  height: 50px;
+  width: 60px;
+}
+
+.sun-moon i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sun-moon .sun {
+  opacity: 0;
+}
+
+.is-dark .sun-moon .sun {
+  opacity: 1;
+}
+
+.is-dark .sun-moon .moon {
+  opacity: 0;
+}
+
+.toggle-switch {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.switch {
+  position: relative;
+  height: 22px;
+  width: 40px;
+  border-radius: 25px;
+  background: var(--toggle-color);
+  transition: background 0.3s ease;
+}
+
+.switch::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--sidebar-color);
+  transition: left 0.3s ease;
+}
+
+.is-dark .switch::before {
+  left: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .toggle,
+  .item,
+  .switch,
+  .switch::before,
+  .sun-moon i {
+    transition: none;
+  }
+}

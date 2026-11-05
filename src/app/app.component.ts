@@ -29,7 +29,7 @@ export class AppComponent implements OnDestroy {
 
   currentSection: DockSection = 'inicio';
   darkMode = false;
-  isLoginPage = false;
+  standalone = false;
 
   constructor() {
     this.router.events
@@ -40,15 +40,20 @@ export class AppComponent implements OnDestroy {
       .subscribe(event => {
         const url = (event as NavigationEnd).urlAfterRedirects;
         const segment = url.split(/[?#]/)[0].split('/')[1] || 'inicio';
-        this.isLoginPage = segment === 'login';
+        this.standalone = segment === 'login' || segment === 'portal';
         const match = this.validSections.find(s => s === segment);
 
-        //this.currentSection = match ?? 'inicio';
         if (match) {
           this.currentSection = match;
-        } else if (segment !== 'login') {
+        } else if (!this.standalone) {
           this.currentSection = 'inicio';
         }
+        
+        // if (match) {
+        //   this.currentSection = match;
+        // } else if (segment !== 'login') {
+        //   this.currentSection = 'inicio';
+        // }
       });
   }
 

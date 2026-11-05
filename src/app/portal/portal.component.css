@@ -1,0 +1,68 @@
+:host {
+  display: block;
+}
+
+.portal {
+  /* tema claro */
+  --body-color: #e4e9f7;
+  --sidebar-color: #fff;
+  --primary-color: #4f8edc;
+  --primary-color-light: #f6f5ff;
+  --toggle-color: #ddd;
+  --text-color: #707070;
+  --on-primary: #fff;
+  --bar-color: #4f8edc;
+  --bar-text: #fff;
+  --bar-border: transparent;
+  --focus-color: #4f8edc;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--body-color);
+  color: var(--text-color);
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.portal.dark {
+  --body-color: #18191a;
+  --sidebar-color: #242526;
+  --primary-color: #3a3b3c;
+  --primary-color-light: #3a3b3c;
+  --toggle-color: #fff;
+  --text-color: #ccc;
+  --on-primary: #ccc;
+  --bar-color: #242526;
+  --bar-text: #ccc;
+  --bar-border: #393838;
+  --focus-color: #8ab8f5;
+}
+
+.portal-main {
+  margin-left: 250px;
+  padding: 24px;
+  transition: margin-left 0.3s ease;
+}
+
+.portal-main.collapsed {
+  margin-left: 88px;
+}
+
+.portal-content {
+  margin-top: 24px;
+}
+
+@media (max-width: 790px) {
+  .portal-main,
+  .portal-main.collapsed {
+    margin-left: 88px;
+    padding: 16px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal,
+  .portal-main {
+    transition: none;
+  }
+}

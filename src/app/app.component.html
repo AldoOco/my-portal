@@ -1,6 +1,6 @@
 <div class="app-shell" [class.page-dark]="darkMode">
  
-   @if (!isLoginPage) {
+   @if (!standalone ) {
     <app-header
       [activeSection]="currentSection"
       (sectionChange)="onSectionChange($event)"
@@ -9,8 +9,8 @@
     ></app-header>
   }
 
-  <main class="content" [class.content--full]="isLoginPage">
-    <!-- @if (!isLoginPage) {
+  <main class="content" [class.content--full]="standalone">
+    <!-- @if (!standalone) {
       <p class="selection">
         Sección seleccionada: {{ currentSection }}
       </p>
@@ -18,7 +18,7 @@
     <router-outlet></router-outlet>
   </main>
 
-  @if (!isLoginPage) {
+  @if (!standalone ) {
     <app-footer></app-footer>
   }
 </div>
