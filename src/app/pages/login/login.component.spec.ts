@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter } from '@angular/router';
 import { LoginComponent } from './login.component';
 import { AuthService } from '../../services/auth.service';
+import { fail, ok } from '../../testing/api-response';
 
 describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
@@ -24,6 +25,17 @@ describe('LoginComponent', () => {
 
     passInput.value = password;
     passInput.dispatchEvent(new Event('input'));
+  };
+
+  // const LOGIN_DATA = {
+  //   accessToken: 'abc',
+  //   refreshToken: 'refresh',
+  //   expiresAt: '2026-12-04T02:52:50Z'
+  // };
+  const LOGIN_DATA = {
+    accessToken: 'abc',
+    refreshToken: 'refresh',
+    expiresAt: new Date(Date.now() + 3_600_000).toISOString()
   };
 
   const submit = (): void => {
@@ -58,14 +70,10 @@ describe('LoginComponent', () => {
   });
 
   afterEach(() => {
+    TestBed.inject(AuthService).clearSession();
     http.verify();
     localStorage.clear();
   });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
 
   it('debe girar la cabeza al enfocar la contraseña', () => {
     element
@@ -77,17 +85,6 @@ describe('LoginComponent', () => {
       element.querySelector('.robot')!.classList.contains('is-turned')
     ).toBe(true);
   });
-
-  // it('debe sacudir el formulario si faltan datos', () => {
-  //   element
-  //     .querySelector<HTMLFormElement>('form')!
-  //     .dispatchEvent(new Event('submit', { cancelable: true }));
-  //   fixture.detectChanges();
-
-  //   expect(
-  //     element.querySelector('.card')!.classList.contains('shake')
-  //   ).toBe(true);
-  // });
 
   it('debe sacudir el formulario y no llamar al servidor si faltan datos', () => {
     submit();
@@ -122,18 +119,24 @@ describe('LoginComponent', () => {
     expect(component.loading).toBe(true);
     expect(component.btnLabel).toBe('CHECKING...');
 
-    req.flush({ token: 'abc' });
+    //req.flush({ token: 'abc' });
+    req.flush(ok(LOGIN_DATA));
   });
 
   it('debe guardar el token y terminar la carga si el inicio es correcto', () => {
     fill('aldo@correo.com', 'clave-segura');
     submit();
 
-    http.expectOne('/api/v1/Auth/login').flush({ token: 'abc' });
+    http.expectOne('/api/v1/Auth/login').flush(ok(LOGIN_DATA));
     fixture.detectChanges();
 
+    const auth = TestBed.inject(AuthService);
+
     expect(component.loading).toBe(false);
-    expect(TestBed.inject(AuthService).isLoggedIn()).toBe(true);
+    expect(auth.isLoggedIn()).toBe(true);
+    expect(auth.token).toBe('abc');
+    expect(auth.email).toBe('aldo@correo.com');
+    //expect(TestBed.inject(AuthService).isLoggedIn()).toBe(true);
   });
 
   it('debe mostrar un error si las credenciales son incorrectas', () => {
@@ -177,6 +180,7 @@ describe('LoginComponent', () => {
 
     expect(requests.length).toBe(1);
 
-    requests[0].flush({ token: 'abc' });
+    //requests[0].flush({ token: 'abc' });
+    requests[0].flush(ok(LOGIN_DATA));
   });
 });

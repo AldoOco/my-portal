@@ -1,13 +1,29 @@
 <nav class="subnav" [attr.aria-label]="'Opciones de ' + section.label">
-  <ul class="subnav-links">
-    @for (item of section.children; track item.id) {
-      <li>
-        <a
-          [routerLink]="['/portal', section.id, item.id]"
-          [class.active]="item.id === activeItemId"
-          [attr.aria-current]="item.id === activeItemId ? 'page' : null"
-        >{{ item.label }}</a>
-      </li>
-    }
-  </ul>
+  <div class="subnav-scroll">
+    <ul class="subnav-links">
+      @for (item of filteredItems; track item.id) {
+        <li>
+          <a
+            [routerLink]="['/portal', section.id, item.id]"
+            [class.active]="item.id === activeItemId"
+            [attr.aria-current]="item.id === activeItemId ? 'page' : null"
+          >{{ item.label }}</a>
+        </li>
+      } @empty {
+        <li class="no-results">Sin resultados</li>
+      }
+    </ul>
+  </div>
+
+  <div class="subnav-search" role="search">
+    <i class="bx bx-search"></i>
+    <input
+      type="text"
+      placeholder="Search..."
+      aria-label="Buscar subopciones"
+      [value]="query"
+      (input)="onSearch($event)"
+      (keydown.enter)="openFirst()"
+    />
+  </div>
 </nav>

@@ -1,7 +1,8 @@
 <div class="portal" [class.dark]="theme.dark()">
   <app-portal-sidebar
     [sections]="menu"
-    [user]="user"
+    [user]="userService.user()"
+    [loadingUser]="userService.loading()"
     [activeSectionId]="section.id"
     [collapsed]="collapsed"
     (toggleCollapsed)="toggleSidebar()"

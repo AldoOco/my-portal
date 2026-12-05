@@ -215,7 +215,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       this.setMood('watching');
 
       if (input.value.includes('@')) {
-        this.say('Close. My sensors say: not yet.');
+        this.say('Cerca, cerca, aunque mis sensores indican: todavía no.');
       }
     }
   }

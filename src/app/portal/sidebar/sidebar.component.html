@@ -14,9 +14,20 @@
           height="40"
         />
       </span>
-      <div class="text logo-text">
+      <!-- <div class="text logo-text">
         <span class="name">{{ user.name }}</span>
         <span class="profession">{{ user.role }}</span>
+      </div> -->
+      <div class="text logo-text">
+        <span class="name" [attr.title]="user.name">
+          {{ loadingUser ? 'Cargando…' : user.name }}
+        </span>
+        <span style="font-size: 9px;">Visto por ultima vez</span>
+        <span class="profession" [attr.title]="lastLoginTitle">
+          @if (!loadingUser) {
+            <i class="bx bx-time-five"></i> {{ lastLoginText }}
+          }
+        </span>
       </div>
     </div>
 

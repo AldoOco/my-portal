@@ -82,18 +82,34 @@ header {
 .logo-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 160px;
 }
 
 .name {
   margin-top: 2px;
-  font-size: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .profession {
-  display: block;
+  /* display: block;
   margin-top: -2px;
-  font-size: 14px;
+  font-size: 14px; */
+  display: block;
+  min-height: 1.3em;
+  margin-top: -2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.profession i {
+  vertical-align: middle;
 }
 
 .image {

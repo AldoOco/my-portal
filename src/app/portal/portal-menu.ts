@@ -10,18 +10,20 @@ export interface PortalSection {
   children: PortalSubItem[];
 }
 
+// export interface PortalUser {
+//   name: string;
+//   role: string;
+//   avatar: string;
+// }
+
+// Temporal: sustituir por los datos reales del usuario que devuelva el backend
 export interface PortalUser {
   name: string;
-  role: string;
+  lastLogin: Date | null;
   avatar: string;
 }
 
-// Temporal: sustituir por los datos reales del usuario que devuelva el backend
-export const PORTAL_USER: PortalUser = {
-  name: 'Aldo Ocotoxtle',
-  role: 'Desarrollador Full Stack',
-  avatar: 'assets/images/logo.jpg'
-};
+export const PORTAL_AVATAR = 'assets/images/logo.png';
 
 export const PORTAL_MENU: PortalSection[] = [
   {

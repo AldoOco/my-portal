@@ -15,6 +15,8 @@
   --bar-text: #fff;
   --bar-border: transparent;
   --focus-color: #4f8edc;
+  --bar-input-bg: rgba(255, 255, 255, 0.2);
+  --bar-input-text: #fff;
 
   position: relative;
   min-height: 100vh;
@@ -36,6 +38,8 @@
   --bar-text: #ccc;
   --bar-border: #393838;
   --focus-color: #8ab8f5;
+  --bar-input-bg: #3a3b3c;
+  --bar-input-text: #ccc;
 }
 
 .portal-main {

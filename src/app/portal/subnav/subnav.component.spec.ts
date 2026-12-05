@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 
 import { PortalSection } from '../portal-menu';
 import { PortalSubnavComponent } from './subnav.component';
@@ -18,6 +18,15 @@ const SECTION: PortalSection = {
 describe('PortalSubnavComponent', () => {
   let fixture: ComponentFixture<PortalSubnavComponent>;
   let element: HTMLElement;
+
+  const search = () =>
+    element.querySelector<HTMLInputElement>('.subnav-search input')!;
+
+  const type = (value: string) => {
+    search().value = value;
+    search().dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+  };
 
   const links = () =>
     Array.from(element.querySelectorAll<HTMLAnchorElement>('a'));
@@ -70,5 +79,58 @@ describe('PortalSubnavComponent', () => {
     fixture.detectChanges();
 
     expect(links().length).toBe(1);
+  });
+
+  it('debe filtrar las subopciones con el buscador', () => {
+    type('dos');
+
+    expect(links().length).toBe(1);
+    expect(links()[0].textContent).toContain('Dos');
+  });
+
+  it('debe ignorar mayúsculas y acentos', () => {
+    fixture.componentRef.setInput('section', {
+      ...SECTION,
+      children: [{ id: 'm', label: 'Métricas' }, ...SECTION.children]
+    });
+    fixture.detectChanges();
+
+    type('METRICAS');
+
+    expect(links().length).toBe(1);
+    expect(links()[0].textContent).toContain('Métricas');
+  });
+
+  it('debe avisar cuando no hay resultados', () => {
+    type('zzz');
+
+    expect(links().length).toBe(0);
+    expect(element.querySelector('.no-results')).toBeTruthy();
+  });
+
+  it('debe vaciar la búsqueda al cambiar de sección', () => {
+    type('dos');
+
+    fixture.componentRef.setInput('section', {
+      id: 'settings',
+      label: 'Configuración',
+      icon: 'bx-cog',
+      children: [{ id: 'perfil', label: 'Perfil' }]
+    });
+    fixture.detectChanges();
+
+    expect(search().value).toBe('');
+    expect(links().length).toBe(1);
+});
+
+  it('debe abrir la primera coincidencia al pulsar Enter', () => {
+    const navigate = spyOn(TestBed.inject(Router), 'navigate').and.returnValue(
+      Promise.resolve(true)
+    );
+
+    type('tres');
+    search().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+
+    expect(navigate).toHaveBeenCalledWith(['/portal', 'revenue', 'c']);
   });
 });

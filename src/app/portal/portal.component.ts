@@ -14,11 +14,11 @@ import { AuthService } from '../services/auth.service';
 import { PortalSidebarComponent } from './sidebar/sidebar.component';
 import { PortalSubnavComponent } from './subnav/subnav.component';
 import {
-  PORTAL_MENU,
-  PORTAL_USER,
+  PORTAL_MENU,  
   PortalSection
 } from './portal-menu';
 import { PortalThemeService } from './portal-theme.service';
+import { PortalUserService } from './portal-user.service';
 
 const MOBILE_BREAKPOINT_PX = 790;
 
@@ -36,7 +36,8 @@ export class PortalComponent implements OnInit, OnDestroy {
 
   readonly theme = inject(PortalThemeService);
   readonly menu = PORTAL_MENU;
-  readonly user = PORTAL_USER;
+  //readonly user = PORTAL_USER;
+  readonly userService = inject(PortalUserService);
 
   section: PortalSection = PORTAL_MENU[0];
   itemId = '';
@@ -58,11 +59,8 @@ export class PortalComponent implements OnInit, OnDestroy {
 
     if (this.isBrowser) {
       this.collapsed = window.innerWidth < MOBILE_BREAKPOINT_PX;
+      this.userService.load();
     }
-  }
-
-  ngOnDestroy(): void {
-    this.theme.detachBody();
   }
 
   toggleSidebar(): void {
@@ -73,9 +71,21 @@ export class PortalComponent implements OnInit, OnDestroy {
     this.collapsed = false;
   }
 
+  // logout(): void {
+  //   this.auth.logout();
+  //   this.userService.clear();
+  //   this.router.navigateByUrl('/login');
+  // }
+
   logout(): void {
-    this.auth.logout();
-    this.router.navigateByUrl('/login');
+    this.auth.logout().subscribe(() => {
+      this.router.navigateByUrl('/login');
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.theme.detachBody();
+    this.userService.clear();
   }
 
   private syncFromUrl(): void {
